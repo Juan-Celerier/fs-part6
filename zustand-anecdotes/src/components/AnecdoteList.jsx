@@ -1,5 +1,6 @@
 import { useAnecdotes, useAnecdoteActions } from '../store'
-import { useNotify } from '../NotificationContext'
+import { useNotify } from "./NotificationContext";
+
 
 const AnecdoteList = () => {
   const anecdotes = useAnecdotes()

@@ -1,6 +1,7 @@
 import { useAnecdoteActions } from '../store'
 
-import { useNotify } from '../NotificationContext'
+import { useNotify } from "./NotificationContext";
+
 
 const AnecdoteForm = () => {
   const { addAnecdote } = useAnecdoteActions()
