@@ -6,7 +6,7 @@ const Notification = () => {
     marginBottom: 5
   }
   
-  if (true) return null
+  return (
 
   return (
     <div style={style}>
