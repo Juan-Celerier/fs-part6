@@ -5,12 +5,10 @@ const Notification = () => {
     borderWidth: 1,
     marginBottom: 5
   }
-  
-  return (
 
   return (
     <div style={style}>
-      
+
     </div>
   )
 }
