@@ -1,11 +1,11 @@
 import { useAnecdotes, useAnecdoteActions } from '../store'
-import { useNotify } from "./NotificationContext";
+import { useNotificationActions } from "../notificationStore";
 
 
 const AnecdoteList = () => {
   const anecdotes = useAnecdotes()
   const { vote, removeAnecdote } = useAnecdoteActions()
-  const notify = useNotify()
+  const { showNotification: notify } = useNotificationActions()
 
   const handleVote = async (anecdote) => {
     await vote(anecdote.id)

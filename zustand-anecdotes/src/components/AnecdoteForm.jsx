@@ -1,11 +1,11 @@
 import { useAnecdoteActions } from '../store'
 
-import { useNotify } from "./NotificationContext";
+import { useNotificationActions } from "../notificationStore";
 
 
 const AnecdoteForm = () => {
   const { addAnecdote } = useAnecdoteActions()
-  const notify = useNotify()
+  const { showNotification: notify } = useNotificationActions()
 
   const handleSubmit = async (e) => {
     e.preventDefault()
