@@ -1,0 +1,52 @@
+name: Part 6 CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  unicafe-zustand:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: unicafe-zustand
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm run build
+      - run: npm run lint
+
+  zustand-anecdotes:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: zustand-anecdotes
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm test
+      - run: npm run build
+      - run: npm run lint
+
+  query-anecdotes:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: query-anecdotes
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm run build
+      - run: npm run lint
